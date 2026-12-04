@@ -1,0 +1,56 @@
+<meta charset="UTF-8">
+  <title>Live Digital Clock</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background-color: #121212;
+      color: #00ffcc;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    #clock {
+      font-size: 4rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+h1 {
+color: red;
+text-align: center;
+margin-top: 10px
+}
+  </style>
+
+<h1>SM2-KT-22</h1>
+<p>guruh talabalari tomonidan yaratilgan</p>
+
+
+<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.</p>
+
+
+  
+<body>
+
+  <div id="clock">00:00:00</div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      
+      // Format hours, minutes, and seconds with leading zeros
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      // Update the HTML element
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    // Run immediately so there is no 1-second delay on load
+    updateClock();
+    
+    // Update every 1000 milliseconds (1 second)
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
